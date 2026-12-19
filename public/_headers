@@ -9,6 +9,27 @@
   Cache-Control: no-cache
 /index.html
   Cache-Control: no-cache
-# Shared by link with friends and family only: ask search engines not to list it.
+# Every response: search engines are asked not to list the app (it's shared by link with friends and family only),
+# plus the security headers.
+#
+# Content-Security-Policy, one allowance at a time (the header itself has to stay on one line):
+# - default-src 'none': nothing loads unless a line below allows it. The app makes no network requests of its own
+#   (spots live in IndexedDB on the phone), and there's no service worker.
+# - script-src 'self' 'sha256-...': our built bundle, plus the small theme script inlined in index.html so the app
+#   never flashes the wrong theme. The hash is of that script exactly: scripts/index-html.test.ts fails if they drift,
+#   so change the hash here whenever the script changes.
+# - style-src 'self': our built stylesheet. React sets inline styles through the DOM, which a CSP doesn't block.
+# - style-src-attr 'unsafe-inline': only for style="" attributes, because Safari's own drop-down menus (<select>)
+#   use one inside, and Safari reports a CSP violation for it otherwise. <style> elements stay blocked.
+# - img-src 'self' data:: breed photos, silhouettes and icons from /breeds/ and the root, plus the small SVGs the
+#   themes and 98.css write into their CSS as data: URLs.
+# - manifest-src 'self': the Home Screen manifest.
+# - base-uri, form-action, frame-ancestors, object-src: not used, so blocked.
 /*
   X-Robots-Tag: noindex, nofollow
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-v1MoTPNzwh3xni1nTRVbsdTmlK4N1cBylS/6LonPwms='; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
