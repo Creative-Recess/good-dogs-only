@@ -30,6 +30,8 @@ test-results
 # Regenerable caches (photo candidates, downloaded originals)
 .cache
 
-# Local Cloudflare secrets (wrangler dev)
+# Local secrets (wrangler dev, env files) and Wrangler's local state, anywhere in the repo
 .dev.vars*
-.wrangler
+!.dev.vars.example
+.env*
+.wrangler/
