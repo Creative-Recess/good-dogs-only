@@ -20,7 +20,7 @@
 #   so change the hash here whenever the script changes.
 # - style-src 'self': our built stylesheet. React sets inline styles through the DOM, which a CSP doesn't block.
 # - style-src-attr 'unsafe-inline': only for style="" attributes, because Safari's own drop-down menus (<select>)
-#   use one inside, and Safari blocks it otherwise. <style> elements stay blocked.
+#   use one inside, and Safari reports a CSP violation for it otherwise. <style> elements stay blocked.
 # - img-src 'self' data:: breed photos, silhouettes and icons from /breeds/ and the root, plus the small SVGs the
 #   themes and 98.css write into their CSS as data: URLs.
 # - manifest-src 'self': the Home Screen manifest.
